@@ -1,0 +1,16 @@
+from algopy import ARC4Contract, UInt64
+from algopy.arc4 import abimethod
+
+
+class VaultTracker(ARC4Contract):
+
+    def __init__(self):
+        self.total_savings = UInt64(0)
+
+    @abimethod()
+    def deposit(self, amount: UInt64) -> None:
+        self.total_savings += amount
+
+    @abimethod()
+    def get_savings(self) -> UInt64:
+        return self.total_savings
